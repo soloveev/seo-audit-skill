@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO-отчёт: пример</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EEF1F5;
+  --card: #FFFFFF;
+  --ink: #1F2430;
+  --ink-soft: #5E6675;
+  --ink-faint: #8A92A0;
+  --line: #E4E8EE;
+  --violet: #6B3FE0;
+  --violet-soft: #EFEAFD;
+  --pink: #E8337E;
+  --pink-soft: #FCE8F1;
+  --green: #1F9D63;
+  --green-soft: #E4F5EC;
+  --amber: #C27A0E;
+  --amber-soft: #FDF1DC;
+  --red: #D8403F;
+  --red-soft: #FCE7E7;
+  --gray-bar: #C9CFD8;
+  --radius: 24px;
+  --shadow: 0 1px 2px rgba(31, 36, 48, .04), 0 6px 24px rgba(31, 36, 48, .05);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.55 'Golos Text', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+::selection { background: var(--violet-soft); color: var(--ink); }
+a { color: var(--violet); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 6px; }
+code { font: 500 .88em/1 ui-monospace, 'SF Mono', Menlo, monospace; background: #F3F5F8; padding: 2px 5px; border-radius: 5px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 80px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 8px 4px 24px; }
+.top h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.top .meta { color: var(--ink-soft); font-size: 14px; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 32px; margin-bottom: 16px; }
+.card h2 { font-size: 21px; font-weight: 500; margin: 0 0 16px; }
+.card h3 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+.lead { font-size: 17px; max-width: 72ch; margin: 0 0 12px; }
+.prose p { max-width: 72ch; margin: 0 0 12px; }
+.soft { color: var(--ink-soft); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } .card { padding: 22px 18px; } }
+
+/* показатели как в Метрике */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 24px; margin: 4px 0 20px; }
+.stat .k { color: var(--ink-soft); font-size: 14px; }
+.stat .v { font-size: 26px; font-weight: 400; }
+@media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--ink-soft); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 12px; font-size: 14px; }
+.bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #F3F5F8; }
+.bar span { display: block; height: 100%; }
+.bar-row .n { text-align: right; color: var(--ink-soft); }
+
+/* аудит */
+.audit { display: grid; gap: 8px; }
+.audit .bar-row { grid-template-columns: 150px 1fr 60px; }
+@media (max-width: 520px) { .audit .bar-row { grid-template-columns: 104px 1fr 44px; } }
+
+/* шкалы */
+.scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+.scale div { background: #F6F8FA; border-radius: 16px; padding: 14px 16px; font-size: 14px; }
+.scale b { display: block; font-size: 15px; margin-bottom: 4px; }
+@media (max-width: 820px) { .scale { grid-template-columns: 1fr 1fr; } }
+
+/* фильтры */
+.toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0; margin-bottom: 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip-btn { border: 0; background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 14px/1 'Golos Text', sans-serif; cursor: pointer; box-shadow: var(--shadow); }
+.chip-btn:hover { color: var(--violet); }
+.chip-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.toolbar .spacer { flex: 1; }
+.btn { border: 0; border-radius: 12px; padding: 10px 16px; font: 500 14px/1 'Golos Text', sans-serif; cursor: pointer; background: var(--violet); color: #fff; }
+.btn:hover { background: #5A2FCC; }
+.btn.ghost { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.btn.ghost:hover { color: var(--violet); }
+
+/* рекомендации */
+.wave-title { margin: 28px 4px 4px; font-size: 22px; font-weight: 600; }
+.wave-sub { margin: 0 4px 14px; color: var(--ink-soft); max-width: 72ch; }
+.rec { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 12px; }
+@media (max-width: 820px) { .rec { padding: 20px 18px; } }
+.rec-head { display: flex; gap: 14px; align-items: baseline; }
+.rec-id { color: var(--ink-faint); font-weight: 500; font-size: 15px; min-width: 32px; }
+.rec h4 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px 46px; }
+@media (max-width: 520px) { .tags, .rec-body { margin-left: 0 !important; } }
+.tag { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #F3F5F8; color: var(--ink-soft); white-space: nowrap; }
+.tag.eff-high { background: var(--green-soft); color: var(--green); font-weight: 500; }
+.tag.eff-mid { background: var(--amber-soft); color: var(--amber); font-weight: 500; }
+.tag.eff-low { background: #F0F2F5; color: var(--ink-soft); font-weight: 500; }
+.tag.target { background: var(--violet-soft); color: var(--violet); }
+.rec-body { margin-left: 46px; }
+.rec-body p { margin: 0 0 10px; max-width: 72ch; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 6px; }
+.facts div { background: #F6F8FA; border-radius: 14px; padding: 10px 12px; font-size: 14px; }
+.facts .k { color: var(--ink-faint); font-size: 12px; display: block; margin-bottom: 2px; }
+@media (max-width: 820px) { .facts { grid-template-columns: 1fr 1fr; } }
+details.how { margin-top: 10px; }
+details.how summary { cursor: pointer; color: var(--violet); font-weight: 500; font-size: 15px; list-style: none; }
+details.how summary::-webkit-details-marker { display: none; }
+details.how summary::before { content: ''; display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); margin-right: 10px; transition: transform .2s ease-out; vertical-align: 2px; }
+details.how[open] summary::before { transform: rotate(45deg); vertical-align: 4px; }
+details.how .inner { padding: 10px 0 0 17px; font-size: 15px; color: var(--ink); }
+details.how .inner p { margin: 0 0 8px; }
+.decide { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.decide .lbl { font-size: 14px; color: var(--ink-soft); margin-right: 4px; }
+.seg { display: inline-flex; background: #F3F5F8; border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 9px; font: 500 14px/1 'Golos Text', sans-serif; color: var(--ink-soft); cursor: pointer; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"][data-v="take"] { background: var(--green); color: #fff; }
+.seg button[aria-pressed="true"][data-v="later"] { background: var(--amber); color: #fff; }
+.seg button[aria-pressed="true"][data-v="skip"] { background: var(--ink-soft); color: #fff; }
+.note { flex: 1 1 220px; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font: 400 14px/1.4 'Golos Text', sans-serif; color: var(--ink); background: #fff; }
+.note::placeholder { color: var(--ink-faint); }
+.note:focus { outline: none; border-color: var(--violet); }
+.rec.hidden { display: none; }
+
+ul.plain { margin: 0; padding-left: 20px; max-width: 72ch; }
+ul.plain li { margin-bottom: 6px; }
+.decision-q { background: #F6F8FA; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px; }
+.decision-q b { display: block; margin-bottom: 4px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; transition: opacity .25s ease-out, transform .25s ease-out; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.foot { color: var(--ink-soft); font-size: 14px; margin: 24px 4px 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>SEO Кинотеки: что сделать, чтобы сайт находили</h1>
+  <div class="meta">example.com · пример отчёта</div>
+</header>
+
+<section class="card">
+  <h2>Коротко</h2>
+  <p class="lead">Поисковики уже приводят на сайт около четырёх человек в день, хотя у него нет ни карты сайта, ни канонических адресов, ни разметки. Они находят сайт сами, но им никто не подсказывает, какие страницы главные. Поэтому фильтры каталога конкурируют с главной под одинаковым заголовком, «кривые» адреса карточек плодят дубли, а свёрнутые блоки досье робот Яндекса почти не видит.</p>
+  <p class="lead">Первая волна правок закрывает этот фундамент. Почти вся она — код, который пишут агенты, плюс полчаса-час вашего времени на кабинеты Яндекс Вебмастера и Google Search Console. Приватность в порядке: оценщик не нашёл ни одной утечки личных полей.</p>
+  <p class="soft" style="margin:0">Чудес ждать не стоит: по названиям фильмов первые места держат Кинопоиск, Википедия и Афиша. Реалистичная цель — чтобы карточки собирали запросы вроде «<i>фильм</i> разбор» или «стоит ли смотреть <i>фильм</i>», а по вашему имени сайт стоял в первой десятке. Результат первых правок станет виден в Вебмастере через две–шесть недель.</p>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Откуда приходят</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">Визиты</div><div class="v">557</div></div>
+      <div class="stat"><div class="k">Из поиска</div><div class="v">38 %</div></div>
+      <div class="stat"><div class="k">Глубина</div><div class="v">1,3</div></div>
+      <div class="stat"><div class="k">Отказы</div><div class="v">40 %</div></div>
+    </div>
+    <div class="bars" id="traffic"></div>
+    <div class="legend">
+      <span><i style="background:var(--violet)"></i>Прямые и Telegram</span>
+      <span><i style="background:var(--pink)"></i>Поиск</span>
+      <span><i style="background:var(--gray-bar)"></i>Прочее</span>
+    </div>
+    <p class="soft" style="font-size:14px;margin:14px 0 0">Метрика, пример за квартал. Со страниц-фильтров вида <code>/?status=…</code> начинаются заметные визиты: поисковики индексируют их как отдельные страницы.</p>
+  </section>
+
+  <section class="card">
+    <h2>Что показал аудит</h2>
+    <div class="audit" id="audit"></div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Да</span>
+      <span><i style="background:#E9B44C"></i>Частично</span>
+      <span><i style="background:var(--red)"></i>Нет</span>
+      <span><i style="background:var(--gray-bar)"></i>Не проверить или не применимо</span>
+    </div>
+    <p class="soft" style="font-size:14px;margin:14px 0 0">Отдельный агент проверил сайт по 83 пунктам чеклиста, сделав около 140 запросов к боевому сайту и прочитав код. Кабинеты поисковиков он проверить не мог: доступа к ним нет.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Как читать оценки</h2>
+  <div class="prose">
+    <p>У каждой рекомендации указано, на что она влияет, зачем она нужна и сколько стоит. Эффект оценён по трём ступеням. <b>Высокий</b> — правка влияет на то, попадут ли в поиск и как высоко встанут многие страницы. <b>Средний</b> — на вид в выдаче, клики или часть страниц. <b>Низкий</b> — гигиена, которая не повредит, но и заметного прироста не даст.</p>
+  </div>
+  <div class="scale">
+    <div><b>Код</b>Пишут агенты, почти бесплатно. Нужна только проверка и выкатка.</div>
+    <div><b>Текст</b>Строки и абзацы: агент плюс редактура, немного дороже.</div>
+    <div><b>Ваше время</b>Кабинеты, решения, ссылки с ваших ресурсов.</div>
+    <div><b>Человеческий контент</b>Ваши комментарии и смыслы, самое дорогое.</div>
+  </div>
+  <p class="soft" style="font-size:14px;margin:14px 0 0">Новых npm-пакетов не требует ни одна рекомендация. Единственное исключение необязательно: пакет типов <code>schema-dts</code> для разметки, он нужен только при разработке.</p>
+</section>
+
+<nav class="toolbar" aria-label="Фильтр рекомендаций">
+  <button class="chip-btn" data-f="all" aria-pressed="true">Все</button>
+  <button class="chip-btn" data-f="w0" aria-pressed="false">Перед стартом</button>
+  <button class="chip-btn" data-f="w1" aria-pressed="false">Волна 1</button>
+  <button class="chip-btn" data-f="w2" aria-pressed="false">Волна 2</button>
+  <button class="chip-btn" data-f="content" aria-pressed="false">Контент</button>
+  <button class="chip-btn" data-f="high" aria-pressed="false">Только высокий эффект</button>
+  <span class="spacer"></span>
+  <button class="btn" id="copy">Скопировать всё текстом</button>
+</nav>
+
+<div id="recs"></div>
+
+<section class="card" style="margin-top:28px">
+  <h2>Нужны ваши решения</h2>
+  <div class="decision-q"><b>Вкладки статусов в поиске (К2)</b>По умолчанию вкладки «Буду смотреть», «Посмотрел» и другие закрываются от индекса, потому что повторяют главную. Если хотите, чтобы «Что посмотреть по совету Ивана Петрова» находилось отдельно, для вкладки нужны заголовок и два-три предложения своего текста.</div>
+  <div class="decision-q"><b>Карточки без досье (К1)</b>Таких 103 из 181. Рекомендую оставить их в поиске и через месяц посмотреть в Вебмастере, сколько из них Яндекс исключил как малоценные. Если больше трети, закрыть их от индекса до появления досье. Решение обратимо.</div>
+  <div class="decision-q"><b>Блок «Похожие фильмы» (R10)</b>Это новый элемент на каждой карточке. Нужно согласие на его появление и выбор вида.</div>
+  <div class="decision-q" style="margin-bottom:0"><b>Обложки для Telegram (R9)</b>Начинаем с эксперимента на трёх карточках, и вы смотрите превью в Telegram вживую. Если портретный постер вам нравится больше, оставляем как есть.</div>
+</section>
+
+<section class="card">
+  <h2>Чего не делать</h2>
+  <ul class="plain">
+    <li><b>Не убирать номер из адреса карточки</b> и не переезжать на адреса с названием по частям: переезд делается один раз и сразу для всех карточек, вместе с картой сайта (R17).</li>
+    <li><b>Не делать турбо-страницы.</b> Яндекс закрыл их 1 апреля 2025 года.</li>
+    <li><b>Не склеивать вкладки директивой Clean-param.</b> Она объединит с главной и те вкладки, которые вы, возможно, решите оставить в поиске.</li>
+    <li><b>Не заполнять ключевые слова (meta keywords)</b>, не размечать FAQ ради сниппета и не выдавать одну свою оценку за средний рейтинг (AggregateRating).</li>
+    <li><b>Не ставить в карте сайта частоту обновления и приоритет</b> (changefreq, priority): Google их игнорирует. Дату изменения (lastmod) тоже не указываем, пока у карточек нет честной даты правки публичных полей.</li>
+    <li><b>Не закрывать в <code>robots.txt</code> постеры и <code>/_next/image</code></b> и не переименовывать файлы постеров: через них сайт приходит из поиска по картинкам.</li>
+    <li><b>Не верить мифам</b>: индекс качества сайта (ИКС) на позиции не влияет, а число исключённых страниц в Вебмастере сайту не вредит.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Как это сделано</h2>
+  <div class="prose">
+    <p>Чеклист собран по 45 первоисточникам: справке Яндекс Вебмастера, документации Google Search Central, web.dev и Next.js. До аудита его проверили две независимые модели, Muse Ember и DeepSeek V4.1 Flash; после их замечаний в чеклисте появился раздел о приватности, а пункт про смену адресов сначала ушёл в «не делать». После обсуждения 29.11 владелец вернул его в первую волну: сайт молодой, и переезд дешевле всего сейчас (R17, формат «номер + транслит названия»). Отдельный агент оценил сайт по чеклисту. Координатор перепроверил его главные находки на боевом сайте и в коде, затем составил рекомендации, и те же две модели их отрецензировали. Исправления после ревью уже внесены: вкладки статусов по умолчанию не индексируются, обложки для Telegram стали экспериментом, а ссылки извне и кабинеты переехали в первую волну.</p>
+    <p class="soft">Все материалы лежат в <code>research/runs/<дата>-seo/</code>: <code>checklist.md</code>, <code>audit-verdict.md</code>, <code>recommendations.md</code>, ревью и решения по ним — в <code>review/</code>, источники — в <code>sources/</code> и <code>SOURCES.md</code>. Внедрять предлагается по правилам проекта, версией v27: спека, план, задачи.</p>
+  </div>
+</section>
+
+<p class="foot">Отметки «беру / позже / не нужно» и заметки сохраняются в этом браузере. Кнопка «Скопировать всё текстом» собирает их, чтобы вставить в чат.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const traffic = [
+  { m: 'Месяц 1', d: 50, s: 12, o: 10 },
+  { m: 'Месяц 2', d: 120, s: 90, o: 20 },
+  { m: 'Месяц 3', d: 130, s: 110, o: 15 },
+];
+const auditData = [
+  ['Приватность', 4, 0, 0, 1],
+  ['Индексация', 7, 1, 6, 2],
+  ['Дубли и адреса', 5, 1, 5, 1],
+  ['Заголовки, превью', 4, 5, 3, 0],
+  ['Разметка', 0, 0, 5, 2],
+  ['Скорость, картинки', 3, 3, 0, 2],
+  ['Перелинковка', 3, 0, 2, 0],
+  ['Ваше имя', 0, 4, 1, 1],
+  ['Кабинеты', 0, 0, 0, 7],
+  ['Контент', 0, 3, 2, 0],
+];
+
+const W = { w0: 'Перед стартом', w1: 'Волна 1', w2: 'Волна 2', content: 'Контент' };
+const recs = [
+  { id: 'R0', w: 'w0', title: 'Закрыть лазейку в поиске по сайту', eff: 'high', effText: 'приватность',
+    targets: ['Приватность'],
+    why: 'Поиск по сайту ищет и в досье тех фильмов, которые ещё не вышли, хотя карточка такие блоки гостю не показывает. Сейчас таких записей нет, но первая же появится — и её текст станет виден через поиск. Правка в одну строку, дешевле сделать сейчас.',
+    cost: 'Код', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p>Фильтр по <code>isReleased</code> в <code>fieldsOf</code> (<code>src/lib/search.ts</code>) и тест на невышедший тайтл с досье.</p>', ids: 'Z4' },
+  { id: 'R13', w: 'w0', title: 'Не отдавать ошибку 502 во время выкатки', eff: 'low', effText: 'низкий',
+    targets: ['Надёжность'],
+    why: 'Во время перезапуска сервер несколько секунд отвечает ошибкой 502. Поисковики переспросят позже, поэтому страницы из-за этого не выпадут, но правильнее отвечать 503 с подсказкой «зайди через минуту» (Retry-After) и знать о падениях от внешнего монитора, а не от гостей.',
+    cost: 'Код + сервер', size: 'Малая', deps: 'Нет', who: 'Агент; вы — аккаунт монитора',
+    how: '<p>В nginx: <code>error_page 502 =503</code> на страницу обслуживания с <code>Retry-After</code>. Внешний монитор доступности (UptimeRobot или аналог) — бесплатный аккаунт. Правку записать в паспорт сервера.</p>', ids: 'A14' },
+  { id: 'R16', w: 'w0', title: 'Замерить скорость до правок', eff: 'low', effText: 'база для сравнения',
+    targets: ['Наблюдаемость'],
+    why: 'Оценщик не смог получить замер скорости: PageSpeed ответил отказом по квоте. Без замера «до» через месяц не понять, помогли ли правки скорости.',
+    cost: 'Ваше время или агент', size: '10 минут', deps: 'Нет', who: 'Вы или агент с Lighthouse',
+    how: '<p>PageSpeed Insights для главной и <code>/films/42</code>, мобильный режим; цифры LCP, INP/TBT, CLS сохранить в папку отчёта.</p>', ids: 'E1' },
+
+  { id: 'R1', w: 'w1', title: 'Канонические адреса и строгий номер карточки', eff: 'high', effText: 'высокий',
+    targets: ['Индекс Яндекса', 'Индекс Google'],
+    why: 'Сейчас <code>/films/042</code>, <code>/films/42.0</code> и <code>/films/42?любой=параметр</code> открывают ту же карточку как отдельную страницу. Поисковик видит дубли и делит между ними вес. Канонический адрес (canonical) прямо говорит: главная версия вот эта.',
+    cost: 'Код', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p><code>alternates.canonical</code> в <code>pageMetadata</code> (<code>src/lib/site.ts</code>), только для индексируемых страниц; <code>metadataBase</code> уже задан в <code>layout.tsx</code>. В <code>findFilm</code> принимать только <code>/^[1-9]\\d*$/</code>, иначе 404.</p>', ids: 'B4, B6, B8' },
+  { id: 'R2', w: 'w1', title: 'Убрать фильтры и ленту из индекса', eff: 'high', effText: 'высокий',
+    targets: ['Индекс Яндекса', 'Индекс Google'],
+    why: 'Каждая комбинация фильтров (<code>?status</code>, <code>?rating</code>, <code>?genre</code> и другие) — та же главная под заголовком «Кинотека». Таких страниц сотни, и они отбирают вес у главной и карточек. Метка «не индексировать, но ходить по ссылкам» (noindex, follow) убирает их из выдачи и сохраняет путь робота к карточкам. Лента повторяет карточки, с ней поступаем так же.',
+    cost: 'Код', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p><code>generateMetadata</code> в <code>src/app/page.tsx</code> (<code>await searchParams</code> — в Next 16 это Promise): при любых параметрах — <code>robots: { index: false, follow: true }</code> без canonical, потому что вместе они дают противоречивые сигналы. <code>/feed</code> — так же. Без Disallow и без Clean-param. Индексируемые вкладки — только по решению К2.</p>', ids: 'B5, B10, F3, H5' },
+  { id: 'R3', w: 'w1', title: 'Файл для роботов и карта сайта', eff: 'high', effText: 'высокий',
+    targets: ['Индекс Яндекса', 'Индекс Google'],
+    why: 'Карта сайта (sitemap.xml) — главный способ сказать Яндексу «вот все страницы, обойди их». Файл для роботов (robots.txt) убирает служебное из обхода и указывает, где лежит карта. Сейчас оба адреса отвечают 404.',
+    cost: 'Код', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p><code>src/app/robots.ts</code>: Disallow <code>/admin</code>, <code>/owner/</code>, <code>/api/</code>; абсолютная ссылка на sitemap. <code>src/app/sitemap.ts</code>: главная, <code>/about</code> и карточки по решению К1; без lastmod, changefreq, priority. Невышедшие без аннотации не включать.</p>', ids: 'A1–A6, Z5' },
+  { id: 'R17', w: 'w1', title: 'Адреса карточек с названием фильма', eff: 'mid', effText: 'средний, растёт со временем',
+    targets: ['Сниппет', 'Превью в Telegram', 'Индекс Яндекса'],
+    why: 'Адрес <code>/films/42-nazvanie-filma</code> вместо <code>/films/42</code> сразу говорит и человеку, и поисковику, о чём страница: Яндекс показывает адрес в выдаче, ссылка в Telegram читается. На позиции слова в адресе влияют слабо, но переезжать нужно сейчас, пока в индексе мало страниц и до отправки карты сайта, — иначе Яндекс переиндексирует сайт дважды. Номер в адресе остаётся: русские названия ожидаемых фильмов меняются к прокату, и с номером старая ссылка просто перенаправит на новую. Название — транслитом русского, потому что так ищет ваша аудитория.',
+    cost: 'Код', size: 'Малая–средняя', deps: 'Нет', who: 'Агент',
+    how: '<p>Формат <code>/films/&lt;id&gt;-&lt;транслит titleRu&gt;</code>. Слаг строит одна функция на основе таблицы транслитерации из <code>src/lib/archive-slug.ts</code> (одно суждение — одна реализация), из текущего названия на лету, без хранения в базе (решение 29.11). Регистр, пунктуация, кавычки, тире и «ё»/«е» слаг не меняют; меняют только новые слова. Маршрут <code>[id]</code> берёт номер из начала сегмента; если остальное не совпадает с текущим слагом (<code>/films/42</code>, старое название, опечатка), — один постоянный редирект на канон. Все внутренние ссылки, sitemap, canonical и <code>og:url</code> — на новый адрес. Перенаправление со старых адресов держать всегда: ссылки вида <code>/films/42</code> уже лежат в Telegram. Ожидать просадки позиций на 2–6 недель, пока поисковики склеивают адреса; в Метрике статистика разделится на старые и новые адреса.</p>', ids: 'F6 (пересмотрен)' },
+  { id: 'R4', w: 'w1', title: 'Завести Яндекс Вебмастер и Google Search Console', eff: 'high', effText: 'высокий',
+    targets: ['Наблюдаемость', 'Индекс Яндекса'],
+    why: 'Без кабинета не видно, какие страницы Яндекс исключил и почему, и не измерить эффект остальных правок. Кабинет — ещё и единственный способ ускорить обход: кнопка «Переобход страниц».',
+    cost: 'Ваше время + код', size: '30–60 минут ваших', deps: 'Нет', who: 'Вы, затем агент', install: 'Аккаунты в Вебмастере и Search Console',
+    how: '<p>Порядок: вы регистрируете сайт в обоих кабинетах и передаёте коды подтверждения → агент добавляет их в <code>metadata.verification</code> и выкатывает → вы подтверждаете права, отправляете sitemap, нажимаете «Переобход» для главной и 20 популярных карточек, связываете Метрику с Вебмастером. В настройке GET-параметров Вебмастера ничего не склеивать. Через две недели — посмотреть «Исключённые» и «Заголовки и описания».</p>', ids: 'C11, H1–H4, H7' },
+  { id: 'R5', w: 'w1', title: 'Весь текст досье — в HTML страницы', eff: 'high', effText: 'высокий, проверить',
+    targets: ['Индекс Яндекса', 'Позиции'],
+    why: 'Досье — главный уникальный текст сайта. Но свёрнутые блоки («Зачем смотреть» у просмотренных, «После просмотра», «Источники») сейчас не попадают в страницу, а лежат только в служебных данных скриптов, которые Яндекс текстом страницы не считает. Человек разницы не заметит: блоки будут сворачиваться так же.',
+    cost: 'Код', size: 'Малая + замер вёрстки', deps: 'Нет', who: 'Агент',
+    how: '<p><code>DossierSection.tsx:65</code> рендерит содержимое только при открытии. Перевести на нативный <code>&lt;details&gt;</code>, как в <code>Collapsible.tsx</code>. Обязателен замер вёрстки до и после (<code>npm run measure-layout</code>). После выкатки — <code>curl</code> с агентом YandexBot по 3–5 карточкам и поиск фразы из свёрнутого блока.</p>', ids: 'A8' },
+  { id: 'R6', w: 'w1', title: 'Заголовки и описания страниц', eff: 'high', effText: 'высокий',
+    targets: ['Позиции', 'Сниппет', 'Поиск по имени'],
+    why: 'Заголовок страницы — главный сигнал, о чём она, и первое, что человек видит в выдаче. Сейчас у карточек нет года, хотя ищут «Название фильма 2026», у главной заголовок просто «Кинотека», а страница «О проекте» без вашего имени. Описания доходят до 567 знаков, и поисковик обрезает их на полуслове.',
+    cost: 'Код + шаблоны строк', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p>Карточка: «Название (год) — фильм | сериал — Кинотека». Описание: аннотация, обрезанная по границе предложения примерно до 200 знаков; оригинальное название — после первого предложения. Главная: «Кинотека — личный каталог фильмов Ивана Петрова». О проекте: «Иван Петров — автор Кинотеки» и виваний <code>&lt;h1&gt;</code>. Проверить на пяти самых длинных названиях.</p>', ids: 'C1, C3–C5, C7, G2' },
+  { id: 'R14', w: 'w1', title: 'Ссылки на сайт с ваших ресурсов', eff: 'mid', effText: 'средний',
+    targets: ['Поиск по имени', 'Переходы'],
+    why: 'Свои ссылки поисковики ценят сдержанно, но они связывают ваше имя с сайтом и приводят людей. Это самая дешёвая часть работы, и ждать её не нужно.',
+    cost: 'Ваше время', size: '15–60 минут', deps: 'Нет', who: 'Вы',
+    how: '<p>Ссылка в описании Telegram-канала; на author.example — на главной или в «Проектах»; в профилях соцсетей. В постах о фильме давать ссылку прямо на карточку, а не на главную.</p>', ids: 'G4, G6' },
+  { id: 'R15', w: 'w1', title: 'Одна форма имени', eff: 'low', effText: 'низкий',
+    targets: ['Поиск по имени'],
+    why: 'На сайте вы «Вани Петрова», «Ивана Петрова», «Иван Петров». Хотя бы раз полное имя в именительном падеже на странице «О проекте» и в подвале помогает поиску по имени.',
+    cost: 'Текст', size: 'Одна строка', deps: 'Нет', who: 'Агент',
+    how: '<p><code>src/app/about/page.tsx</code>, <code>SiteFooter.tsx</code>.</p>', ids: 'G1' },
+
+  { id: 'R7', w: 'w2', title: 'Разметка фильма и вашей оценки', eff: 'mid', effText: 'средний',
+    targets: ['Сниппет', 'Google'],
+    why: 'Структурированная разметка (JSON-LD) объясняет поисковику, что страница о фильме: название, оригинал, год, режиссёр, жанр. Ваша оценка размечается как рецензия с автором. Расширенный сниппет со звёздами не гарантирован, главная польза — машиночитаемость. Яндекс и Google читают дату выхода из разных полей, поэтому указываем обе.',
+    cost: 'Код', size: 'Малая', deps: 'schema-dts (необязательно, только для разработки)', who: 'Агент',
+    how: '<p><code>Movie</code> или <code>TVSeries</code>: <code>name</code>, <code>alternateName</code>, <code>image</code>, <code>datePublished</code> (Яндекс) и <code>dateCreated</code> (Google), <code>director</code> как Person, <code>genre</code>, <code>duration</code>, <code>sameAs</code> на IMDb и Кинопоиск. Для оценённых вышедших — вложенный <code>Review</code> с <code>author</code> и шкалой 1–10. Не AggregateRating. Проверка: валидатор Вебмастера и Rich Results Test на трёх карточках, включая невышедшую.</p>', ids: 'D1, D2, D6, D7, G5' },
+  { id: 'R11', w: 'w2', title: 'Ускорить карточку и главную', eff: 'mid', effText: 'средний',
+    targets: ['Скорость', 'Google'],
+    why: 'Каждая карточка сейчас загружает оригинал постера на 1,2 МБ ради окна увеличения, которое открывают единицы. На главной даже первый постер грузится «лениво». Быстрая загрузка на телефоне — фактор ранжирования Google и меньше отказов для Яндекса.',
+    cost: 'Код + сервер', size: 'Малая', deps: 'Нет', who: 'Агент', install: 'Модуль brotli в nginx (проверить наличие)',
+    how: '<p><code>PosterViewer.tsx</code>: ставить <code>src</code> оригинала только при открытии окна, убрать его preload. На главной первые 4–6 постеров без <code>lazy</code>. Включить brotli; длинный кэш для <code>/og.jpg</code> и <code>/about.jpg</code>. Сравнить с замером R16.</p>', ids: 'E1, E3, E6' },
+  { id: 'R10', w: 'w2', title: 'Блок «Похожие фильмы» на карточке', eff: 'mid', effText: 'средний',
+    targets: ['Перелинковка', 'Глубина просмотра'],
+    why: 'С карточки сейчас нет ни одной ссылки на другие карточки: и человек, и робот упираются в тупик, отсюда глубина просмотра 1,24. Четыре–шесть ссылок по общим тегам и режиссёру распределяют вес и уводят читателя дальше.',
+    cost: 'Код + решение о виде', size: 'Средняя', deps: 'Нет', who: 'Агент; вы — согласовать вид',
+    how: '<p>Подбор из существующих данных (<code>tags</code>, <code>director</code>), без новых текстов. Новый элемент интерфейса — замер вёрстки.</p>', ids: 'F2' },
+  { id: 'R9', w: 'w2', title: 'Обложки ссылок для Telegram (эксперимент)', eff: 'mid', effText: 'средний для Telegram',
+    targets: ['Превью в Telegram'],
+    why: 'Telegram — ваш главный канал. Сейчас в превью уходит портретный постер без указанных размеров. Горизонтальная обложка 1200×630 с постером, названием и годом может быть заметнее, а может и проиграть постеру, поэтому начинаем с трёх карточек.',
+    cost: 'Код + дизайн', size: 'Средняя', deps: 'Нет (next/og встроен)', who: 'Агент; вы — оценить превью',
+    how: '<p>Сразу и для всех: <code>og:image:width</code>, <code>height</code>, <code>alt</code>. Эксперимент: <code>opengraph-image</code> через <code>next/og</code> с подгруженным кириллическим шрифтом (иначе вместо букв будут квадраты), кэш и версия в адресе картинки, проверка вживую в Telegram.</p>', ids: 'C9' },
+  { id: 'R8', w: 'w2', title: 'Разметка автора и сайта', eff: 'low', effText: 'низкий',
+    targets: ['Поиск по имени', 'Google'],
+    why: 'Связывает сайт с вами и вашими профилями. Это вспомогательный сигнал: по имени поднимают видимое имя в заголовках и ссылки извне (R6, R14, R15), а разметка лишь помогает поисковику сложить их вместе.',
+    cost: 'Код', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p>На «О проекте» — <code>ProfilePage</code> + <code>Person</code> (<code>name</code>, <code>image</code>, <code>description</code>, <code>sameAs</code>: author.example, Telegram). На главной — <code>WebSite</code> с <code>name</code> и <code>alternateName</code>.</p>', ids: 'D4, D5, G3' },
+  { id: 'R12', w: 'w2', title: 'Гигиена: страница 404, иконка, подписи постеров', eff: 'low', effText: 'низкий',
+    targets: ['Сниппет', 'Удобство'],
+    why: 'Яндекс показывает иконку сайта в выдаче, а сейчас она объявлена неверного размера. Страница 404 — английская заглушка без ссылок и с двумя заголовками. В подписи постера нет года.',
+    cost: 'Код + картинка', size: 'Малая', deps: 'Нет', who: 'Агент',
+    how: '<p><code>src/app/not-found.tsx</code> с шапкой и ссылками; <code>icon.svg</code> и <code>apple-icon.png</code> 180×180; alt «Постер фильма Название, год»; запасная <code>og:image</code> для тайтла без постера.</p>', ids: 'B9, C10, E4' },
+
+  { id: 'К1', w: 'content', title: 'Что делать с карточками без досье', eff: 'mid', effText: 'решение',
+    targets: ['Индекс Яндекса'],
+    why: '103 карточки из 181 — это название, аннотация и создатели, всего 120–160 слов. Яндекс может счесть их малоценными. Рекомендация: оставить в поиске, а через месяц посмотреть «Исключённые». Если больше трети таких карточек помечены малоценными, закрыть их от индекса до появления досье или комментария.',
+    cost: 'Решение + код', size: 'Малая', deps: 'Нет', who: 'Вы решаете',
+    how: '<p>Закрытие при необходимости: <code>noindex, follow</code> в <code>generateMetadata</code> по условию «нет досье и нет комментария», и исключение из sitemap.</p>', ids: 'K3' },
+  { id: 'К2', w: 'content', title: 'Вкладки статусов как самостоятельные страницы', eff: 'mid', effText: 'по желанию',
+    targets: ['Позиции'],
+    why: 'Вкладка «Буду смотреть» уже получает входы. Отдельной страницей в поиске она станет, только если у неё будет свой текст: заголовок и два-три предложения о том, что это за подборка. Без текста она остаётся дублем главной и закрывается от индекса (R2).',
+    cost: 'Ваш текст', size: 'Два-три предложения на вкладку', deps: 'Нет', who: 'Вы',
+    how: '<p>Виваний H1 и абзац, собственные title и description, self-canonical, в sitemap.</p>', ids: 'B5' },
+  { id: 'К3', w: 'content', title: 'Пометка о том, как собраны досье', eff: 'low', effText: 'низкий',
+    targets: ['Доверие'],
+    why: 'Ни Google, ни Яндекс не наказывают за текст, написанный нейросетью, как таковой, но ценят прозрачность и проверку фактов. Короткая строка у досье («собрано агентами по источникам, факты сверены») и абзац о проверке на «О проекте» отвечают на этот вопрос заранее.',
+    cost: 'Текст', size: 'Малая', deps: 'Нет', who: 'Агент + редактура',
+    how: '<p>Строка у блока досье со ссылкой на <code>/about</code>.</p>', ids: 'K1, K2' },
+  { id: 'К4', w: 'content', title: 'Абзац о сайте на главной', eff: 'low', effText: 'низкий',
+    targets: ['Сниппет', 'Поиск по имени'],
+    why: 'На главной нет ни одной видимой фразы о том, что это и чьё. Две-три фразы над сеткой дадут поисковику текст для сниппета, а человеку из поиска — ответ на вопрос «куда я попал».',
+    cost: 'Текст', size: 'Малая', deps: 'Нет', who: 'Агент + редактура или вы',
+    how: '', ids: 'K4' },
+  { id: 'К5', w: 'content', title: 'Порядок карточек на главной', eff: 'low', effText: 'отказы',
+    targets: ['Отказы'],
+    why: 'Первыми на главной стоят невышедшие тайтлы 2026–2029 годов. Человеку из поиска сильнее начать с просмотренного и оценённого. Это не фактор ранжирования, но влияет на отказы.',
+    cost: 'Решение + код', size: 'Малая', deps: 'Нет', who: 'Вы решаете',
+    how: '', ids: '—' },
+  { id: 'К6', w: 'content', title: 'Больше ваших комментариев', eff: 'high', effText: 'дорого и ценно',
+    targets: ['Доверие', 'Позиции'],
+    why: 'Личный комментарий — единственное, чего нет у Кинопоиска и что делает страницу авторской. Это самая дорогая работа и самая весомая для обоих поисковиков.',
+    cost: 'Человеческий контент', size: 'По мере просмотров', deps: 'Нет', who: 'Вы',
+    how: '', ids: 'K1' },
+];
+
+const effClass = { high: 'eff-high', mid: 'eff-mid', low: 'eff-low' };
+const effWord = { high: 'Эффект: высокий', mid: 'Эффект: средний', low: 'Эффект: низкий' };
+const KEY = 'seo-report-example';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+function renderBars(el, rows, colors, width) {
+  el.innerHTML = rows.map(r => {
+    const vals = r.slice(1);
+    const sum = vals.reduce((a, b) => a + b, 0);
+    const segs = vals.map((v, i) => v ? `<span style="width:${(v / width) * 100}%;background:${colors[i]}"></span>` : '').join('');
+    return `<div class="bar-row"><span>${r[0]}</span><div class="bar">${segs}</div><span class="n">${sum}</span></div>`;
+  }).join('');
+}
+renderBars(document.getElementById('traffic'), traffic.map(t => [t.m, t.d, t.s, t.o]),
+  ['var(--violet)', 'var(--pink)', 'var(--gray-bar)'], 300);
+renderBars(document.getElementById('audit'), auditData,
+  ['var(--green)', '#E9B44C', 'var(--red)', 'var(--gray-bar)'], 16);
+
+const waveIntro = {
+  w0: 'Три небольших дела, которые стоит сделать до первой выкатки: закрыть лазейку в поиске, научить сервер правильно отвечать во время перезапуска и зафиксировать скорость «до».',
+  w1: 'Фундамент: одна версия проекта (v27) плюс ваши кабинеты и ссылки параллельно. Здесь почти весь эффект. Новые адреса карточек (R17) выкатываются вместе с картой сайта, до её отправки в Вебмастер.',
+  w2: 'Вид в выдаче, превью и скорость. Делать после того, как Вебмастер покажет, как Яндекс принял первую волну.',
+  content: 'Отдельная категория: тексты, решения и ваш контент. Переписывать контент не нужно — здесь в основном решения и несколько строк.',
+};
+
+function recHtml(r) {
+  const s = state[r.id] || {};
+  const facts = [['Цена', r.cost], ['Сложность', r.size], ['Зависимости', r.deps], ['Кто делает', r.who]];
+  if (r.install) facts.push(['Установить', r.install]);
+  return `<article class="rec" data-w="${r.w}" data-eff="${r.eff}" id="${r.id}">
+    <div class="rec-head"><span class="rec-id">${r.id}</span><h4>${r.title}</h4></div>
+    <div class="tags">
+      <span class="tag ${effClass[r.eff]}">${r.effText === 'высокий' || r.effText === 'средний' || r.effText === 'низкий' ? effWord[r.eff] : effWord[r.eff] + ' · ' + r.effText}</span>
+      ${r.targets.map(t => `<span class="tag target">${t}</span>`).join('')}
+    </div>
+    <div class="rec-body">
+      <p>${r.why}</p>
+      <div class="facts">${facts.map(f => `<div><span class="k">${f[0]}</span>${f[1]}</div>`).join('')}</div>
+      ${r.how ? `<details class="how"><summary>Что сделать технически</summary><div class="inner">${r.how}<p class="soft">Пункты чеклиста: ${r.ids}</p></div></details>` : ''}
+      <div class="decide">
+        <span class="lbl">Решение:</span>
+        <div class="seg" role="group" aria-label="Решение по ${r.id}">
+          <button data-v="take" aria-pressed="${s.v === 'take'}">Беру</button>
+          <button data-v="later" aria-pressed="${s.v === 'later'}">Позже</button>
+          <button data-v="skip" aria-pressed="${s.v === 'skip'}">Не нужно</button>
+        </div>
+        <input class="note" type="text" placeholder="Заметка" value="${(s.note || '').replace(/"/g, '&quot;')}" aria-label="Заметка к ${r.id}">
+      </div>
+    </div>
+  </article>`;
+}
+
+const root = document.getElementById('recs');
+root.innerHTML = Object.keys(W).map(w =>
+  `<div class="wave" data-wave="${w}"><h3 class="wave-title">${W[w]}</h3><p class="wave-sub">${waveIntro[w]}</p>${recs.filter(r => r.w === w).map(recHtml).join('')}</div>`
+).join('');
+
+root.addEventListener('click', e => {
+  const b = e.target.closest('.seg button');
+  if (!b) return;
+  const id = b.closest('.rec').id;
+  const cur = (state[id] || {}).v;
+  state[id] = Object.assign({}, state[id], { v: cur === b.dataset.v ? undefined : b.dataset.v });
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === state[id].v)));
+  save();
+});
+root.addEventListener('input', e => {
+  if (!e.target.classList.contains('note')) return;
+  const id = e.target.closest('.rec').id;
+  state[id] = Object.assign({}, state[id], { note: e.target.value });
+  save();
+});
+
+document.querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.chip-btn').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  const f = btn.dataset.f;
+  document.querySelectorAll('.wave').forEach(wv => {
+    const show = f === 'all' || f === 'high' || wv.dataset.wave === f;
+    wv.style.display = show ? '' : 'none';
+  });
+  document.querySelectorAll('.rec').forEach(r => r.classList.toggle('hidden', f === 'high' && r.dataset.eff !== 'high'));
+}));
+
+const vWord = { take: 'Беру', later: 'Позже', skip: 'Не нужно' };
+document.getElementById('copy').addEventListener('click', async () => {
+  const lines = ['Решения по SEO Кинотеки (отчёт 29.11.2026)', ''];
+  Object.keys(W).forEach(w => {
+    lines.push(W[w] + ':');
+    recs.filter(r => r.w === w).forEach(r => {
+      const s = state[r.id] || {};
+      lines.push(`- ${r.id} ${r.title} — ${s.v ? vWord[s.v] : 'без решения'}${s.note ? ' — ' + s.note : ''}`);
+    });
+    lines.push('');
+  });
+  const text = lines.join('\n');
+  const toast = document.getElementById('toast');
+  try { await navigator.clipboard.writeText(text); toast.textContent = 'Скопировано — вставьте в чат'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast.textContent = 'Скопировано — вставьте в чат'; } catch (e2) { toast.textContent = 'Не удалось скопировать'; }
+    ta.remove();
+  }
+  toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200);
+});
+</script>
+</body>
+</html>
