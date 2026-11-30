@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбор заголовков</title>
+<!-- Шаблон страницы выбора (скилл seo-audit, шаг 9). Данные подставляет сборщик вместо /*__DATA__*/ —
+     см. choices-data-example.py. Замените SITE_DOMAIN, SITE_FAVICON, STORAGE_KEY. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #EEF1F5; --card: #fff; --ink: #1F2430; --soft: #5E6675; --faint: #697080; --line: #E4E8EE;
+  --violet: #6B3FE0; --violet-soft: #EFEAFD; --green: #1F9D63; --green-soft: #E4F5EC; --amber: #B46F08; --amber-soft: #FDF1DC; --red: #C93B3A; --red-soft: #FCE7E7;
+  --radius: 20px; --shadow: 0 1px 2px rgba(31,36,48,.04), 0 6px 24px rgba(31,36,48,.05);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Golos Text', system-ui, sans-serif; }
+a { color: var(--violet); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px 80px; }
+.top { padding: 28px 4px 8px; }
+.top h1 { margin: 0 0 6px; font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+.top p { margin: 0 0 8px; color: var(--soft); max-width: 86ch; }
+.bar { position: sticky; top: 0; z-index: 10; background: rgba(238,241,245,.95); backdrop-filter: blur(6px); padding: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.bar nav a { text-decoration: none; color: var(--ink); background: var(--card); padding: 7px 12px; border-radius: 999px; font-size: 14px; box-shadow: var(--shadow); }
+.bar nav a:hover { color: var(--violet); }
+.bar nav a .n { color: var(--faint); margin-left: 4px; }
+.bar .sp { flex: 1; }
+.btn { border: 0; border-radius: 12px; padding: 9px 14px; font: 500 14px/1 'Golos Text', sans-serif; cursor: pointer; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.btn:hover { color: var(--violet); }
+.btn.primary { background: var(--violet); color: #fff; }
+.btn.primary:hover { background: #5A2FCC; color: #fff; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 14px; }
+.card h2 { margin: 0 0 12px; font-size: 20px; font-weight: 600; }
+.explain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 18px; }
+.explain div { background: #F6F8FA; border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.explain b { display: block; font-size: 15px; margin-bottom: 4px; }
+.explain .w { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 8px; margin-bottom: 6px; }
+.w.hi { background: var(--green-soft); color: var(--green); } .w.mid { background: var(--amber-soft); color: var(--amber); } .w.lo { background: #EEF0F3; color: var(--soft); }
+.crit { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.crit div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.crit b { display: block; font-size: 15px; margin-bottom: 4px; }
+@media (max-width: 980px) { .explain, .crit { grid-template-columns: 1fr 1fr; } }
+.tier-head { margin: 34px 4px 4px; scroll-margin-top: 80px; }
+.tier-head h2 { margin: 0; font-size: 24px; font-weight: 600; }
+.tier-head p { margin: 4px 0 12px; color: var(--soft); max-width: 86ch; }
+.tier-head .act { margin: 0 0 14px; }
+.item { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; margin-bottom: 14px; }
+.item.done { box-shadow: inset 4px 0 0 var(--green), var(--shadow); }
+details.item > summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item > summary::before { content: '▸'; color: var(--violet); }
+details.item[open] > summary::before { content: '▾'; }
+details.item > summary h3 { margin: 0; font-size: 18px; font-weight: 600; }
+details.item > summary .chosen { font-size: 14px; color: var(--soft); }
+details.item[open] > summary { margin-bottom: 14px; }
+.item-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.item-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.url { font-size: 14px; color: var(--faint); }
+.whybox { background: #F6F8FA; border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; font-size: 15px; max-width: 100%; }
+.whybox b { font-weight: 600; }
+.whybox .stats { color: var(--soft); font-size: 14px; margin-top: 6px; }
+.recbox { background: var(--green-soft); border-radius: 14px; padding: 10px 14px; margin: 10px 0 0; font-size: 14.5px; color: #13603D; }
+.recbox b { font-weight: 600; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+@media (max-width: 980px) { .cols { grid-template-columns: 1fr; } .item, .card { padding: 20px 16px; } }
+.sub { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); margin: 14px 0 8px; }
+.sub:first-child { margin-top: 0; }
+.opt { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 6px; cursor: pointer; }
+.opt:hover { border-color: #C9CED6; }
+.opt.sel { border-color: var(--violet); background: var(--violet-soft); }
+.opt input { margin: 4px 0 0; accent-color: var(--violet); }
+.opt .t { font-size: 15px; }
+.opt .m { font-size: 13px; color: var(--soft); margin-top: 4px; }
+.opt .rec { display: inline-block; font-size: 11.5px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; }
+.opt .mine { display: inline-block; font-size: 11.5px; font-weight: 600; color: var(--violet); background: #fff; border: 1px solid var(--violet); border-radius: 999px; padding: 0 7px; margin-left: 6px; vertical-align: 1px; }
+.marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mk { font-size: 12px; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.mk.y { background: var(--green-soft); color: var(--green); } .mk.m { background: var(--amber-soft); color: var(--amber); } .mk.n { background: var(--red-soft); color: var(--red); }
+.cnt { font-size: 12px; color: var(--faint); margin-left: 6px; white-space: nowrap; }
+.custom { display: block; width: 100%; min-height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 400 15px/1.45 'Golos Text', sans-serif; margin-top: 6px; }
+.custom:focus, .comment:focus { outline: none; border-color: var(--violet); }
+.clabel { display: block; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.clabel span { font-weight: 400; color: var(--soft); }
+.comment { display: block; width: 100%; min-height: 160px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: 400 15px/1.5 'Golos Text', sans-serif; margin-top: 6px; }
+.comment::placeholder { color: var(--faint); }
+.tabs { display: inline-flex; background: #F3F5F8; border-radius: 10px; padding: 3px; margin-bottom: 10px; }
+.tabs button { border: 0; background: transparent; padding: 6px 11px; border-radius: 8px; font: 500 13px/1 'Golos Text', sans-serif; color: var(--soft); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+/* Google */
+.serp { background: #fff; border: 1px solid #ECEDEF; border-radius: 12px; padding: 18px 20px 16px; margin-bottom: 12px; }
+.serp-label { font: 500 12px/1 Arial, sans-serif; color: #70757a; margin-bottom: 12px; }
+.g { font-family: Arial, 'Helvetica Neue', sans-serif; max-width: 600px; }
+.g-src { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.g-fav { width: 28px; height: 28px; border-radius: 50%; background: #F1F3F4; border: 1px solid #DADCE0; display: grid; place-items: center; flex: none; }
+.g-fav img { width: 18px; height: 18px; }
+.g-site { font-size: 14px; color: #202124; line-height: 20px; }
+.g-url { font-size: 12px; color: #4d5156; line-height: 18px; }
+.g-title { font-size: 20px; line-height: 26px; color: #1a0dab; font-weight: 400; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-desc { font-size: 14px; line-height: 22px; color: #4d5156; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.g-desc .d { color: #70757a; }
+.mob .g { max-width: 360px; }
+.mob .g-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 18px; line-height: 24px; }
+.mob .g-desc { -webkit-line-clamp: 3; }
+/* Яндекс */
+.y { font-family: Arial, 'Helvetica Neue', sans-serif; max-width: 640px; }
+.y-path { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 18px; margin-bottom: 4px; color: #000; }
+.y-path img { width: 16px; height: 16px; }
+.y-path .p { color: #808080; }
+.y-title { font-size: 18px; line-height: 24px; color: #000; font-weight: 500; margin: 0 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.y-desc { font-size: 14px; line-height: 20px; color: #333; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.y-desc .d { color: #808080; }
+.mob .y { max-width: 360px; }
+/* Telegram */
+.tg-wrap { background: linear-gradient(160deg, #D6E3C9 0%, #BFD6C4 50%, #A9C9C6 100%); border-radius: 12px; padding: 18px 16px; }
+.tg-msg { background: #fff; border-radius: 14px 14px 14px 4px; padding: 8px 10px 6px; max-width: 420px; box-shadow: 0 1px 1px rgba(0,0,0,.12); font: 400 15px/1.35 -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif; color: #000; }
+.tg-link { color: #168ACD; word-break: break-all; }
+.tg-prev { margin-top: 6px; border-left: 3px solid #3390EC; background: rgba(51,144,236,.08); border-radius: 4px 6px 6px 4px; padding: 6px 8px 8px 10px; }
+.tg-site { color: #3390EC; font-weight: 600; font-size: 14px; }
+.tg-title { font-weight: 600; font-size: 14px; margin-top: 1px; }
+.tg-desc { font-size: 14px; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tg-img { display: block; width: 100%; border-radius: 6px; margin-top: 8px; aspect-ratio: 1200/630; object-fit: cover; background: #ddd; }
+.tg-time { text-align: right; font-size: 12px; color: #8E9BA6; margin-top: 2px; }
+/* Блок в посте */
+.post-mock { border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; background: #FCFBF8; }
+.post-mock .pt { font: 400 17px/1.65 Lora, Georgia, serif; color: #2B2B2B; margin: 0 0 16px; }
+.post-mock .cta { border-top: 1px solid #E5E1D8; padding-top: 16px; font: 400 16px/1.55 'Golos Text', sans-serif; }
+.post-mock .cta p { margin: 0 0 6px; }
+.post-mock .cta a { color: #B4441E; text-decoration: underline; text-underline-offset: 3px; }
+.post-mock .ai { font: italic 400 14.5px/1.5 Lora, Georgia, serif; color: #6B665C; margin: 0 0 14px; }
+.post-mock .h { font: 700 26px/1.2 'Golos Text', sans-serif; margin: 0 0 10px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 20; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.foot { color: var(--soft); font-size: 14px; margin: 24px 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Заголовки SITE_DOMAIN — что выбрать и почему</h1>
+    <p>Сверху — самое важное, ниже — то, что можно оставить по моей рекомендации одним нажатием. Решения, принятые раньше, — в разделе «Уже решено» (их можно поменять).</p>
+  </header>
+
+  <section class="card">
+    <h2>Что видит поисковик, а что — человек</h2>
+    <div class="explain">
+      <div><span class="w hi">влияет на позиции</span><b>Заголовок в выдаче (title)</b>Главный текстовый сигнал для поисковика: он сравнивает слова запроса со словами заголовка, сильнее всего — в начале. И это синяя строка, на которую человек кликает.</div>
+      <div><span class="w mid">влияет на клик</span><b>Описание (сниппет)</b>На позиции не влияет, но решает, кликнет ли человек. Яндекс учитывает поведение — клики и то, вернулся ли человек в выдачу.</div>
+      <div><span class="w lo">только мессенджеры</span><b>Превью в Telegram</b>Заголовок, описание и картинка при пересылке ссылки. На поиск не влияет, но это ваш главный канал.</div>
+      <div><span class="w lo">не меняем</span><b>Заголовок на странице</b>Видимый крупный заголовок поста остаётся вашим. Поисковый заголовок — отдельное поле, его видит только выдача и вкладка браузера.</div>
+    </div>
+    <h2 style="font-size:17px">По каким критериям я оцениваю варианты</h2>
+    <div class="crit">
+      <div><b>Слова поиска</b>Есть ли в заголовке слова, которыми эту тему реально ищут (Wordstat, ваши запросы из аналитики). Если слов нет, поисковик не поймёт, по каким запросам показывать страницу.</div>
+      <div><b>Влезает</b>Не обрезается ли в Google (≈600 px, примерно 60 знаков). Считается автоматически. Если обрезается только приписка с именем сайта — не страшно: Google и так пишет имя сайта над заголовком. Плохо, когда обрезается смысл.</div>
+      <div><b>Понятно из выдачи</b>Поймёт ли человек, который вас не знает, что внутри, — и кликнет ли.</div>
+      <div><b>Не путается</b>Не теряетесь ли вы среди тёзок и не спорит ли страница с вашим же соседним постом за один запрос.</div>
+      <div><b>Ваш голос</b>Звучит ли как вы. Этот критерий — ваш: я его не оцениваю.</div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <nav id="nav"></nav>
+    <span class="sp"></span>
+    <button class="btn" id="save">Сохранить</button>
+    <button class="btn" id="md">Скачать .md</button>
+    <button class="btn primary" id="copy">Скопировать текстом</button>
+  </div>
+  <div id="root"></div>
+  <p class="foot">Решения сохраняются в этом браузере автоматически и по кнопке «Сохранить». Длина заголовка в Google считается по ширине строки (≈600 px шрифтом Arial 20 px), а не по числу знаков — так поисковик и обрезает.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/*__DATA__*/
+const KEY = 'STORAGE_KEY';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
+if (!S) {
+  S = JSON.parse(JSON.stringify(DATA.prev));
+  
+}
+const st = id => (S[id] = S[id] || {});
+function persist(manual) {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); if (manual) toast('Сохранено в браузере'); }
+  catch (e) { if (manual) toast('Браузер не дал сохранить — скопируйте текстом'); }
+  updateNav();
+}
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const FAV = 'SITE_FAVICON';
+const canvas = document.createElement('canvas').getContext('2d');
+function gWidth(t) { canvas.font = '20px Arial'; return canvas.measureText(t).width; }
+const MK = { q: 'Слова поиска', clear: 'Понятно из выдачи', dist: 'Не путается' };
+const MKV = { y: '✓', m: '≈', n: '✗' };
+const TIERS = DATA.tiers || [
+  { k: 'now', t: 'Решить сейчас', d: 'Решения, которые прямо влияют на цель владельца (заявки, продажи, узнаваемость).' },
+  { k: 'posts', t: 'Страницы с поисковым потенциалом', d: 'Страницы, у которых есть спрос в поиске или уже есть входы. Где заголовок и так хороший, я рекомендую не трогать — это тоже решение, его достаточно подтвердить.' },
+  { k: 'later', t: 'Можно оставить по умолчанию', d: 'Мелочи с небольшим эффектом. Можно не вникать: кнопка ниже примет мои рекомендации для всех, где вы ещё ничего не выбрали.', bulk: true, fold: true },
+  { k: 'done', t: 'Уже решено', d: 'Выбор владельца из прошлых выгрузок. Раскройте, если хотите поменять; рядом — мой комментарий к вашему варианту.', fold: true },
+];
+
+function suffix() { const v = (S['g-suffix'] || {}).choice || 'full'; return v === 'full' ? ' — ' + DATA.name : v === 'short' ? ' — ' + (DATA.shortName || DATA.name) : ''; }
+function chosenV(it) { return (S[it.id] || {}).choice || it.rec; }
+function chosen(it) {
+  const s = S[it.id] || {}; const c = s.choice || it.rec;
+  if (c === 'custom') return s.custom || '';
+  const o = it.options.find(o => o.v === c); return o ? o.t : '';
+}
+function chosenDesc(it) {
+  if (!it.descOptions) return it.desc;
+  const s = S[it.id] || {}; const c = s.dchoice || it.descRec;
+  if (c === 'custom') return s.dcustom || '';
+  const o = it.descOptions.find(o => o.v === c); return o ? o.t.replace(/ \(как сейчас.*\)$/, '') : it.desc;
+}
+function fullTitle(it, t) { return it.kind === 'post' ? t + suffix() : t; }
+function ogTitle(full) {
+  if (((S['g-ogtitle'] || {}).choice || 'drop') !== 'drop') return full;
+  return full.replace(new RegExp(' — (' + DATA.name + (DATA.shortName ? '|' + DATA.shortName : '') + ')$'), '') || full;
+}
+function fmtDate(d) { if (!d) return ''; const m = ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.']; const [y, mo, da] = d.split('-').map(Number); return `${da} ${m[mo - 1]} ${y} г.`; }
+function fmtDateY(d) { if (!d) return ''; const [y, mo, da] = d.split('-'); return `${da}.${mo}.${y}`; }
+
+function previews(it, onlyTg) {
+  const t = fullTitle(it, chosen(it)); const d = chosenDesc(it);
+  const crumb = it.crumb ? ' › ' + it.crumb : ''; const mob = !!S._mob;
+  const tg = `<div class="tg-wrap"><div class="tg-msg"><span class="tg-link">https://SITE_DOMAIN${esc(it.url || '/')}</span>
+      <div class="tg-prev"><div class="tg-site">${esc(DATA.name)}</div><div class="tg-title">${esc(ogTitle(t))}</div><div class="tg-desc">${esc(d)}</div><img class="tg-img" src="${esc(it.img)}" alt="" loading="lazy"></div>
+      <div class="tg-time">16:42</div></div></div>`;
+  if (onlyTg) return tg;
+  const g = `<div class="serp ${mob ? 'mob' : ''}"><div class="serp-label">Google · ${mob ? 'телефон' : 'компьютер'}</div><div class="g">
+      <div class="g-src"><div class="g-fav"><img src="${FAV}" alt=""></div><div><div class="g-site">${esc(DATA.name)}</div><div class="g-url">https://SITE_DOMAIN${esc(crumb)}</div></div></div>
+      <h3 class="g-title">${esc(t)}</h3><div class="g-desc">${it.date ? `<span class="d">${fmtDate(it.date)} — </span>` : ''}${esc(d)}</div></div></div>`;
+  const y = `<div class="serp ${mob ? 'mob' : ''}"><div class="serp-label">Яндекс · ${mob ? 'телефон' : 'компьютер'}</div><div class="y">
+      <div class="y-path"><img src="${FAV}" alt=""><span>SITE_DOMAIN</span><span class="p">${esc(crumb)}</span></div>
+      <h3 class="y-title">${esc(t)}</h3><div class="y-desc">${it.date ? `<span class="d">${fmtDateY(it.date)} · </span>` : ''}${esc(d)}</div></div></div>`;
+  return `<div class="tabs"><button data-mob="0" aria-pressed="${!mob}">Компьютер</button><button data-mob="1" aria-pressed="${mob}">Телефон</button></div>${g}${y}<div class="sub" style="margin-top:14px">Превью в Telegram</div>${tg}`;
+}
+function fitMark(it, text) {
+  if (it.kind !== 'page' && it.kind !== 'post') return '';
+  const full = fullTitle(it, text);
+  const base = full.replace(new RegExp(' — (' + DATA.name + (DATA.shortName ? '|' + DATA.shortName : '') + ')$'), '');
+  let v, lbl;
+  if (gWidth(full) <= 600) { v = 'y'; lbl = 'Влезает целиком'; }
+  else if (base !== full && gWidth(base + ' —…') <= 600) { v = 'm'; lbl = 'Обрежется только имя'; }
+  else { v = 'n'; lbl = 'Обрежется смысл'; }
+  return `<span class="mk ${v}" title="Google режет заголовок по ширине ≈600 px. Имя сайта Google и так показывает над заголовком, поэтому обрезанная приписка — не потеря.">${MKV[v]} ${lbl}</span>`;
+}
+function marksHtml(it, o, text) {
+  if (!o.marks || it.kind === 'block' || it.kind === 'rule') return '';
+  return `<div class="marks">${['q'].map(k => `<span class="mk ${o.marks[k]}">${MKV[o.marks[k]]} ${MK[k]}</span>`).join('')}${fitMark(it, text)}${['clear', 'dist'].map(k => `<span class="mk ${o.marks[k]}">${MKV[o.marks[k]]} ${MK[k]}</span>`).join('')}</div>`;
+}
+function optHtml(it, o, name, cur, recV, mineV) {
+  const sel = cur === o.v;
+  const text = it.kind === 'block' ? o.t.split('|')[0].replace(/<[^>]+>/g, '') : o.t;
+  const isTitle = name.endsWith('-t') && (it.kind === 'page' || it.kind === 'post');
+  const cnt = isTitle && o.v !== 'custom' ? `<span class="cnt">${fullTitle(it, o.t).length} зн.</span>` : '';
+  return `<label class="opt ${sel ? 'sel' : ''}"><input type="radio" name="${name}" value="${o.v}" ${sel ? 'checked' : ''}>
+    <div><div class="t">${esc(text)}${o.v === recV ? '<span class="rec">рекомендую</span>' : ''}${o.v === mineV ? '<span class="mine">ваш выбор</span>' : ''}${cnt}</div>
+    ${isTitle && o.v !== 'custom' ? marksHtml(it, o, o.t) : ''}${o.why ? `<div class="m">${esc(o.why)}</div>` : ''}</div></label>`;
+}
+function blockPreview(it) {
+  const s = S[it.id] || {}; const c = s.choice || it.rec;
+  let t = c === 'custom' ? (s.custom || '') + '|' : (it.options.find(o => o.v === c) || {}).t || '';
+  const [a, b] = t.split('|');
+  const safe = x => esc(x || '').replace(/&lt;a&gt;/g, '<a>').replace(/&lt;\/a&gt;/g, '</a>').replace(/&lt;\/?i&gt;/g, '');
+  const m = it.mock || {};
+  if (m.position === 'top') return `<div class="post-mock"><div class="h">${esc(m.title || 'Заголовок поста')}</div>${c === 'no' ? '' : `<p class="ai">${safe(a)}</p>`}<p class="pt">${esc(m.text || 'Первый абзац поста…')}</p></div>`;
+  return `<div class="post-mock"><p class="pt">${esc(m.text || '…последний абзац поста.')}</p>${c === 'no' ? '<p class="pt" style="color:#999">— конец поста —</p>' : `<div class="cta"><p>${safe(a)}</p>${b ? `<p>${safe(b)}</p>` : ''}</div>`}</div>`;
+}
+function bodyHtml(it) {
+  const s = S[it.id] || {}; const cur = s.choice || it.rec; const mineV = (DATA.prev[it.id] || {}).choice;
+  let left = `<div class="whybox"><b>Почему это важно.</b> ${esc(it.why)}${it.stats ? `<div class="stats">${esc(it.stats)}</div>` : ''}</div>`;
+  left += `<div class="sub">${it.kind === 'rule' || it.kind === 'block' ? 'Варианты' : 'Заголовок в выдаче'}</div>`;
+  left += it.options.map(o => optHtml(it, o, it.id + '-t', cur, it.rec, mineV)).join('');
+  if (it.kind !== 'rule') {
+    const cv = cur === 'custom' && s.custom ? s.custom : '';
+    left += optHtml(it, { v: 'custom', t: 'Свой вариант', why: '' }, it.id + '-t', cur, '', mineV === 'custom' ? 'custom' : '');
+    if (cv && (it.kind === 'page' || it.kind === 'post')) left += `<div class="marks" style="margin:0 0 4px 32px">${fitMark(it, cv)}<span class="cnt">${fullTitle(it, cv).length} зн.</span></div>`;
+    left += `<textarea class="custom" data-f="custom" rows="2" placeholder="${it.kind === 'block' ? 'Свой текст блока' : 'Свой заголовок — превью справа обновится сразу'}">${esc(s.custom || '')}</textarea>`;
+  }
+  if (it.recWhy) left += `<div class="recbox"><b>Почему рекомендую.</b> ${esc(it.recWhy)}</div>`;
+  if (it.descOptions) {
+    const dc = s.dchoice || it.descRec; const dm = (DATA.prev[it.id] || {}).dchoice;
+    left += `<div class="sub">Описание в выдаче — влияет на клик, не на позиции</div>`;
+    left += it.descOptions.map(o => optHtml(it, o, it.id + '-d', dc, it.descRec, dm)).join('');
+    left += optHtml(it, { v: 'custom', t: 'Своё описание', why: '' }, it.id + '-d', dc, '', dm === 'custom' ? 'custom' : '');
+    left += `<textarea class="custom" data-f="dcustom" rows="3" placeholder="Своё описание">${esc(s.dcustom || '')}</textarea>`;
+  }
+  let right = '';
+  if (it.kind === 'page' || it.kind === 'post') right = previews(it);
+  else if (it.kind === 'block') right = blockPreview(it);
+  else if (it.tg) right = '<div class="sub">Пример превью</div>' + previews(DATA.items.find(x => x.url === it.tg.url), true);
+  else if (it.id === 'g-suffix') { const p = DATA.items.find(x => x.id === 'b-neuromancer-42-goda-do-ekrana'); right = '<div class="sub">Пример: длинный пост</div>' + previews(p).split('<div class="sub" style="margin-top:14px">')[0]; }
+  return `<div class="cols"><div>${left}</div><div class="pv">${right}</div></div>
+    <label class="clabel">Ваш комментарий <span>— что не так, как переписать, вопросы. Можно несколько абзацев, сохраняется автоматически.</span>
+    <textarea class="comment" rows="6" placeholder="Например: «звучит слишком формально», «а если так: …», «не понял, зачем это»">${esc(s.comment || '')}</textarea></label>`;
+}
+function chosenLabel(it) {
+  const s = S[it.id] || {}; if (!s.choice) return 'не выбрано — будет рекомендация';
+  if (s.choice === 'custom') return 'свой: ' + (s.custom || '');
+  const o = it.options.find(o => o.v === s.choice); return o ? (s.choice === 'cur' ? 'как сейчас' : o.t.replace(/<[^>]+>/g, '').split('|')[0]) : s.choice;
+}
+function itemHtml(it, fold) {
+  const done = !!(S[it.id] && (S[it.id].choice || S[it.id].comment));
+  const link = it.url ? `<a class="url" href="https://SITE_DOMAIN${esc(it.url)}" target="_blank" rel="noopener">SITE_DOMAIN${esc(it.url)} ↗</a>` : '';
+  if (fold) return `<details class="item ${done ? 'done' : ''}" id="${it.id}" ${OPEN.has(it.id) ? 'open' : ''}><summary><h3>${esc(it.label)}</h3><span class="chosen">${esc(chosenLabel(it))}</span>${link}</summary>${bodyHtml(it)}</details>`;
+  return `<article class="item ${done ? 'done' : ''}" id="${it.id}"><div class="item-head"><h3>${esc(it.label)}</h3>${link}</div>${bodyHtml(it)}</article>`;
+}
+const OPEN = new Set();
+function tierOf(it) { return TIERS.find(t => t.k === it.tier); }
+function render() {
+  document.getElementById('root').innerHTML = TIERS.map(T => {
+    const its = DATA.items.filter(i => i.tier === T.k);
+    return `<div class="tier-head" id="tier-${T.k}"><h2>${T.t}</h2><p>${T.d}</p>${T.bulk ? `<div class="act"><button class="btn" data-bulk="${T.k}">Принять мои рекомендации для всех, где не выбрано</button></div>` : ''}</div>` + its.map(i => itemHtml(i, !!T.fold)).join('');
+  }).join('');
+  updateNav();
+}
+function updateNav() {
+  document.getElementById('nav').innerHTML = TIERS.map(T => {
+    const its = DATA.items.filter(i => i.tier === T.k); const n = its.filter(i => S[i.id] && S[i.id].choice).length;
+    return `<a href="#tier-${T.k}">${T.t}<span class="n">${n}/${its.length}</span></a>`;
+  }).join('');
+}
+function rerenderItem(id) {
+  const it = DATA.items.find(i => i.id === id); const el = document.getElementById(id); if (!el) return;
+  const ae = document.activeElement; const focus = ae && el.contains(ae) ? { f: ae.dataset.f, isC: ae.classList.contains('comment'), pos: ae.selectionStart } : null;
+  if (el.tagName === 'DETAILS' && el.open) OPEN.add(id);
+  const tmp = document.createElement('div'); tmp.innerHTML = itemHtml(it, !!tierOf(it).fold);
+  el.replaceWith(tmp.firstElementChild);
+  if (focus) { const n = document.getElementById(id).querySelector(focus.isC ? '.comment' : `[data-f="${focus.f}"]`); if (n) { n.focus(); try { n.setSelectionRange(focus.pos, focus.pos); } catch (e) {} } }
+}
+function rerenderAll() { DATA.items.forEach(i => rerenderItem(i.id)); }
+document.addEventListener('toggle', e => { const d = e.target; if (d.tagName === 'DETAILS' && d.id) { if (d.open) OPEN.add(d.id); else OPEN.delete(d.id); } }, true);
+document.addEventListener('change', e => {
+  const r = e.target; if (r.type !== 'radio') return;
+  const id = r.closest('.item').id;
+  if (r.name.endsWith('-d')) st(id).dchoice = r.value; else st(id).choice = r.value;
+  persist();
+  if (id === 'g-suffix' || id === 'g-ogtitle') rerenderAll(); else rerenderItem(id);
+});
+let tmr;
+document.addEventListener('input', e => {
+  const el = e.target; const item = el.closest('.item'); if (!item) return; const id = item.id;
+  if (el.classList.contains('comment')) { st(id).comment = el.value; persist(); item.classList.toggle('done', !!(S[id].choice || S[id].comment)); return; }
+  if (el.dataset.f === 'custom') { st(id).custom = el.value; st(id).choice = 'custom'; }
+  if (el.dataset.f === 'dcustom') { st(id).dcustom = el.value; st(id).dchoice = 'custom'; }
+  persist(); clearTimeout(tmr); tmr = setTimeout(() => rerenderItem(id), 300);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.tabs button');
+  if (b) { S._mob = b.dataset.mob === '1'; persist(); rerenderAll(); return; }
+  const bulk = e.target.closest('[data-bulk]');
+  if (bulk) { let n = 0; DATA.items.filter(i => i.tier === bulk.dataset.bulk).forEach(i => { if (!(S[i.id] && S[i.id].choice)) { st(i.id).choice = i.rec; if (i.descOptions && !S[i.id].dchoice) S[i.id].dchoice = i.descRec; n++; } }); persist(); rerenderAll(); toast(n ? `Принято рекомендаций: ${n}` : 'Здесь уже всё выбрано'); }
+});
+function optLabel(it, which) {
+  const s = S[it.id] || {};
+  if (which === 'd') { const c = s.dchoice; if (!c) return null; if (c === 'custom') return 'своё: ' + (s.dcustom || ''); const o = it.descOptions.find(o => o.v === c); return c === 'cur' ? 'как сейчас' : 'вариант ' + c + (o ? ': ' + o.t : ''); }
+  const c = s.choice || it.rec; const dflt = !s.choice; if (c === 'custom') return 'свой: ' + (s.custom || '');
+  const o = it.options.find(o => o.v === c); const text = o ? o.t.replace(/<[^>]+>/g, '').replace('|', ' / ').replace(/ \/ $/, '') : '';
+  return (c === 'cur' ? 'как сейчас' : 'вариант ' + c) + (text && c !== 'cur' ? ': ' + text : '') + (dflt ? ' (рекомендация по умолчанию — не нажато)' : c === it.rec ? ' (рекомендация)' : '');
+}
+function asText(md) {
+  const L = [md ? '# Решения по заголовкам SITE_DOMAIN' : 'Решения по заголовкам SITE_DOMAIN', '', 'Страница выбора · ' + new Date().toLocaleString('ru-RU'), ''];
+  TIERS.forEach(T => {
+    L.push(md ? `## ${T.t}` : `== ${T.t} ==`); L.push('');
+    DATA.items.filter(i => i.tier === T.k).forEach(it => {
+      const s = S[it.id] || {}; const t = optLabel(it, 't'); const d = it.descOptions ? optLabel(it, 'd') : null;
+      L.push(`${md ? '- **' : '- '}${it.label}${md ? '**' : ''}${it.url ? ' (' + it.url + ')' : ''}: ${t || 'без решения'}`);
+      if (d) L.push(`  - описание: ${d}`);
+      if (s.comment) L.push(`  - комментарий: ${s.comment.replace(/\n/g, ' ')}`);
+    });
+    L.push('');
+  });
+  return L.join('\n');
+}
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+document.getElementById('save').addEventListener('click', () => persist(true));
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = asText(false);
+  try { await navigator.clipboard.writeText(text); toast('Скопировано — вставьте в чат'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Скопировано — вставьте в чат'); } catch (e2) { toast('Не удалось скопировать'); } ta.remove(); }
+});
+document.getElementById('md').addEventListener('click', () => {
+  const blob = new Blob([asText(true)], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'seo-choices-' + new Date().toISOString().slice(0, 10) + '.md';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Файл .md скачан');
+});
+render();
+</script>
+</body>
+</html>

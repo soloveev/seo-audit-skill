@@ -87,3 +87,11 @@
 ## Фреймворки
 
 - **Next.js App Router (15–16):** `app/robots.ts`, `app/sitemap.ts` (`MetadataRoute`, поле `other` для `Clean-param`), `generateMetadata`, `metadata.verification` (выводит `yandex-verification` и `google-site-verification`), `alternates.canonical` при `metadataBase`; страничный `openGraph` заменяет корневой целиком. Стриминг метаданных: для ботов из `htmlLimitedBots` (по умолчанию есть `yandex`, Google-боты, соцсети) `<head>` отдаётся целиком. `permanentRedirect` даёт 308 в теле страницы до Suspense, в `generateMetadata` не вызывается. Карта сайта на запрос — `export const dynamic = 'force-dynamic'`. Иконки — `app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico`. Свежая копия без `.next` требует `next typegen` перед `tsc`.
+
+## Дополнения 30.11.2026 (аудит личного блога)
+
+- **Яндекс Вебмастер — сбой осень 2026:** с 11.10 сервис был недоступен, к 23.11 вернулась часть отчётов; «Файлы Sitemap», «Переобход», «Обход по счётчикам» могут работать только на чтение. Данные за 11.10–23.11 неполные — не считать падением. (webmaster.yandex.ru/blog)
+- **Favicon Google:** форматы без SVG (с 28.08.2026) — ICO/PNG ≥48 px.
+- **Course info** выведен Google (2025), Course list — только английский; **Event** — не для онлайн без места.
+- **Hugo ≥0.146:** встроенные шаблоны без `_internal/`; встроенный `schema.html` — микроданные, не JSON-LD; `opengraph.html` не выводит `og:image:width/alt`; `enableRobotsTXT` по умолчанию false; lastmod без git = front matter `lastmod` или `date`.
+- **Google и ИИ (15.05.2026):** llms.txt, «чанкинг», особая разметка для ИИ не нужны; важен «non-commodity content».
